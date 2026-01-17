@@ -504,3 +504,27 @@ gemini:
         # Cooldown time (minutes) after hitting quota
         # 达到配额后的冷却时间（分钟）
         cooldown_minutes: 5
+
+# =============================================================================
+# Alipay Configuration
+# 支付宝配置
+# =============================================================================
+alipay:
+  # Alipay App ID
+  # 支付宝应用ID
+  app_id: ""
+  # Private key (RSA2 format, PEM encoded)
+  # 应用私钥（RSA2格式，PEM编码）
+  private_key: ""
+  # Alipay public key (RSA2 format, PEM encoded)
+  # 支付宝公钥（RSA2格式，PEM编码）
+  public_key: ""
+  # Payment callback URL (async notification)
+  # 支付回调地址（异步通知）
+  notify_url: "https://your-domain.com/api/v1/payments/alipay/callback"
+  # Return URL after payment (synchronous redirect)
+  # 支付完成后的跳转地址（同步跳转）
+  return_url: "https://your-domain.com/payment/success"
+  # Production mode (true for production, false for sandbox)
+  # 生产模式（true为生产环境，false为沙箱环境）
+  is_production: false

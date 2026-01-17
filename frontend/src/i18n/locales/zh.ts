@@ -3066,6 +3066,43 @@ export default {
     usageOf: '已用 {used} / {limit}'
   },
 
+  // Subscription Plans
+  plans: {
+    title: '订阅套餐',
+    description: '选择适合您的订阅套餐',
+    noPlans: '暂无可用套餐',
+    noPlansDesc: '当前没有可购买的订阅套餐，请联系管理员。',
+    failedToLoad: '加载套餐列表失败',
+    validity: '有效期',
+    days: '天',
+    group: '分组',
+    purchase: '立即购买',
+    purchasing: '购买中...',
+    paymentUrlMissing: '支付链接缺失',
+    failedToPurchase: '创建订单失败'
+  },
+
+  // Orders
+  orders: {
+    title: '我的订单',
+    description: '查看您的订单历史',
+    noOrders: '暂无订单',
+    noOrdersDesc: '您还没有任何订单记录。',
+    failedToLoad: '加载订单列表失败',
+    orderNo: '订单号',
+    amount: '金额',
+    createdAt: '创建时间',
+    paidAt: '支付时间',
+    tradeNo: '交易号',
+    plan: '套餐',
+    status: {
+      pending: '待支付',
+      paid: '已支付',
+      failed: '支付失败',
+      cancelled: '已取消'
+    }
+  },
+
   // Onboarding Tour
   onboarding: {
     restartTour: '重新查看新手引导',

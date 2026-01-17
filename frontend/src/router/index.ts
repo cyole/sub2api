@@ -157,6 +157,30 @@ const routes: RouteRecordRaw[] = [
       descriptionKey: 'userSubscriptions.description'
     }
   },
+  {
+    path: '/plans',
+    name: 'Plans',
+    component: () => import('@/views/user/PlansView.vue'),
+    meta: {
+      requiresAuth: true,
+      requiresAdmin: false,
+      title: 'Subscription Plans',
+      titleKey: 'plans.title',
+      descriptionKey: 'plans.description'
+    }
+  },
+  {
+    path: '/orders',
+    name: 'Orders',
+    component: () => import('@/views/user/OrdersView.vue'),
+    meta: {
+      requiresAuth: true,
+      requiresAdmin: false,
+      title: 'My Orders',
+      titleKey: 'orders.title',
+      descriptionKey: 'orders.description'
+    }
+  },
 
   // ==================== Admin Routes ====================
   {

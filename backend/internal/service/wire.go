@@ -5,6 +5,7 @@ import (
 	"time"
 
 	"github.com/Wei-Shaw/sub2api/internal/config"
+	"github.com/Wei-Shaw/sub2api/internal/pkg/alipay"
 	"github.com/google/wire"
 	"github.com/redis/go-redis/v9"
 )
@@ -192,6 +193,24 @@ func ProvideAPIKeyAuthCacheInvalidator(apiKeyService *APIKeyService) APIKeyAuthC
 	return apiKeyService
 }
 
+// ProvideAlipayClient 创建支付宝客户端
+func ProvideAlipayClient(cfg *config.Config) (AlipayClient, error) {
+	if cfg.Alipay.AppID == "" {
+		// 如果未配置支付宝，返回nil（可选功能）
+		return nil, nil
+	}
+	return alipay.NewClient(&cfg.Alipay)
+}
+
+// ProvidePaymentService 创建支付服务
+func ProvidePaymentService(
+	orderRepo OrderRepository,
+	paymentTransactionRepo PaymentTransactionRepository,
+	alipayClient AlipayClient,
+) *PaymentService {
+	return NewPaymentService(orderRepo, paymentTransactionRepo, alipayClient)
+}
+
 // ProviderSet is the Wire provider set for all services
 var ProviderSet = wire.NewSet(
 	// Core services
@@ -252,4 +271,8 @@ var ProviderSet = wire.NewSet(
 	NewAntigravityQuotaFetcher,
 	NewUserAttributeService,
 	NewUsageCache,
+	NewSubscriptionPlanService,
+	NewOrderService,
+	ProvideAlipayClient,
+	ProvidePaymentService,
 )

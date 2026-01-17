@@ -2916,6 +2916,43 @@ export default {
     usageOf: '{used} of {limit}'
   },
 
+  // Subscription Plans
+  plans: {
+    title: 'Subscription Plans',
+    description: 'Choose a subscription plan that suits you',
+    noPlans: 'No Plans Available',
+    noPlansDesc: 'There are currently no subscription plans available for purchase. Please contact an administrator.',
+    failedToLoad: 'Failed to load plans',
+    validity: 'Validity',
+    days: 'days',
+    group: 'Group',
+    purchase: 'Purchase Now',
+    purchasing: 'Purchasing...',
+    paymentUrlMissing: 'Payment URL missing',
+    failedToPurchase: 'Failed to create order'
+  },
+
+  // Orders
+  orders: {
+    title: 'My Orders',
+    description: 'View your order history',
+    noOrders: 'No Orders',
+    noOrdersDesc: 'You have no order records yet.',
+    failedToLoad: 'Failed to load orders',
+    orderNo: 'Order No.',
+    amount: 'Amount',
+    createdAt: 'Created At',
+    paidAt: 'Paid At',
+    tradeNo: 'Trade No.',
+    plan: 'Plan',
+    status: {
+      pending: 'Pending',
+      paid: 'Paid',
+      failed: 'Failed',
+      cancelled: 'Cancelled'
+    }
+  },
+
   // Onboarding Tour
   onboarding: {
     restartTour: 'Restart Onboarding Tour',

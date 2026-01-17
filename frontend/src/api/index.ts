@@ -15,6 +15,9 @@ export { usageAPI } from './usage'
 export { userAPI } from './user'
 export { redeemAPI, type RedeemHistoryItem } from './redeem'
 export { userGroupsAPI } from './groups'
+export { default as plansAPI } from './plans'
+export { default as ordersAPI } from './orders'
+export { default as paymentsAPI } from './payments'
 
 // Admin APIs
 export { adminAPI } from './admin'

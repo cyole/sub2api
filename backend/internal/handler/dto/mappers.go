@@ -445,3 +445,45 @@ func PromoCodeUsageFromService(u *service.PromoCodeUsage) *PromoCodeUsage {
 		User:        UserFromServiceShallow(u.User),
 	}
 }
+
+func SubscriptionPlanFromService(p *service.SubscriptionPlan) *SubscriptionPlan {
+	if p == nil {
+		return nil
+	}
+	return &SubscriptionPlan{
+		ID:           p.ID,
+		Name:         p.Name,
+		Description:  p.Description,
+		GroupID:      p.GroupID,
+		PriceUSD:     p.PriceUSD,
+		PriceCNY:     p.PriceCNY,
+		ValidityDays: p.ValidityDays,
+		Status:       p.Status,
+		SortOrder:    p.SortOrder,
+		CreatedAt:    p.CreatedAt,
+		UpdatedAt:    p.UpdatedAt,
+		Group:        GroupFromServiceShallow(p.Group),
+	}
+}
+
+func OrderFromService(o *service.Order) *Order {
+	if o == nil {
+		return nil
+	}
+	return &Order{
+		ID:             o.ID,
+		OrderNo:        o.OrderNo,
+		UserID:         o.UserID,
+		PlanID:         o.PlanID,
+		AmountCNY:      o.AmountCNY,
+		Status:         o.Status,
+		PaymentMethod:  o.PaymentMethod,
+		PaymentTradeNo: o.PaymentTradeNo,
+		ExpiresAt:      o.ExpiresAt,
+		PaidAt:         o.PaidAt,
+		CreatedAt:      o.CreatedAt,
+		UpdatedAt:      o.UpdatedAt,
+		User:           UserFromServiceShallow(o.User),
+		Plan:           SubscriptionPlanFromService(o.Plan),
+	}
+}

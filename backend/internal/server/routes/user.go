@@ -68,5 +68,23 @@ func RegisterUserRoutes(
 			subscriptions.GET("/progress", h.Subscription.GetProgress)
 			subscriptions.GET("/summary", h.Subscription.GetSummary)
 		}
+
+		// 支付相关
+		orders := authenticated.Group("/orders")
+		{
+			orders.GET("", h.Payment.ListOrders)
+			orders.POST("", h.Payment.CreateOrder)
+			orders.GET("/:order_no", h.Payment.GetOrder)
+		}
+	}
+
+	// 支付相关（部分公开接口）
+	// 套餐列表（公开）
+	v1.GET("/plans", h.Payment.ListPlans)
+
+	// 支付回调（无需认证）
+	payments := v1.Group("/payments")
+	{
+		payments.POST("/alipay/callback", h.Payment.AlipayCallback)
 	}
 }

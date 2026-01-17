@@ -1049,3 +1049,51 @@ export interface UpdatePromoCodeRequest {
   expires_at?: number | null
   notes?: string
 }
+
+// ==================== Payment & Order Types ====================
+
+export interface SubscriptionPlan {
+  id: number
+  name: string
+  description: string
+  group_id: number
+  price_usd: number
+  price_cny: number
+  validity_days: number
+  status: 'active' | 'disabled'
+  sort_order: number
+  created_at: number
+  updated_at: number
+  group?: Group
+}
+
+export interface Order {
+  id: number
+  order_no: string
+  user_id: number
+  plan_id: number
+  amount_cny: number
+  status: 'pending' | 'paid' | 'failed' | 'cancelled'
+  payment_method: string
+  payment_trade_no: string | null
+  expires_at: string | null
+  paid_at: string | null
+  created_at: string
+  updated_at: string
+  user?: User
+  plan?: SubscriptionPlan
+}
+
+export interface PaymentTransaction {
+  id: number
+  order_id: number
+  trade_no: string
+  out_trade_no: string
+  amount: number
+  status: 'pending' | 'success' | 'failed'
+  notify_data: Record<string, unknown> | null
+  notified_at: string | null
+  created_at: string
+  updated_at: string
+  order?: Order
+}

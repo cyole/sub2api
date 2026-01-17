@@ -61,6 +61,7 @@ type Config struct {
 	Timezone     string                     `mapstructure:"timezone"` // e.g. "Asia/Shanghai", "UTC"
 	Gemini       GeminiConfig               `mapstructure:"gemini"`
 	Update       UpdateConfig               `mapstructure:"update"`
+	Alipay       AlipayConfig               `mapstructure:"alipay"`
 }
 
 type GeminiConfig struct {
@@ -90,6 +91,15 @@ type UpdateConfig struct {
 	// 支持 http/https/socks5/socks5h 协议
 	// 例如: "http://127.0.0.1:7890", "socks5://127.0.0.1:1080"
 	ProxyURL string `mapstructure:"proxy_url"`
+}
+
+type AlipayConfig struct {
+	AppID        string `mapstructure:"app_id"`
+	PrivateKey   string `mapstructure:"private_key"`
+	PublicKey    string `mapstructure:"public_key"`
+	NotifyURL    string `mapstructure:"notify_url"`
+	ReturnURL    string `mapstructure:"return_url"`
+	IsProduction bool   `mapstructure:"is_production"`
 }
 
 type LinuxDoConnectConfig struct {

@@ -307,3 +307,39 @@ type PromoCodeUsage struct {
 
 	User *User `json:"user,omitempty"`
 }
+
+// SubscriptionPlan 订阅套餐
+type SubscriptionPlan struct {
+	ID           int64   `json:"id"`
+	Name         string  `json:"name"`
+	Description  string  `json:"description"`
+	GroupID      int64   `json:"group_id"`
+	PriceUSD     float64 `json:"price_usd"`
+	PriceCNY     float64 `json:"price_cny"`
+	ValidityDays int     `json:"validity_days"`
+	Status       string  `json:"status"`
+	SortOrder    int     `json:"sort_order"`
+	CreatedAt    int64   `json:"created_at"`
+	UpdatedAt    int64   `json:"updated_at"`
+
+	Group *Group `json:"group,omitempty"`
+}
+
+// Order 订单
+type Order struct {
+	ID             int64     `json:"id"`
+	OrderNo        string    `json:"order_no"`
+	UserID         int64     `json:"user_id"`
+	PlanID         int64     `json:"plan_id"`
+	AmountCNY      float64   `json:"amount_cny"`
+	Status         string    `json:"status"`
+	PaymentMethod  string    `json:"payment_method"`
+	PaymentTradeNo *string   `json:"payment_trade_no"`
+	ExpiresAt      *time.Time `json:"expires_at"`
+	PaidAt         *time.Time `json:"paid_at"`
+	CreatedAt      time.Time `json:"created_at"`
+	UpdatedAt      time.Time `json:"updated_at"`
+
+	User *User            `json:"user,omitempty"`
+	Plan *SubscriptionPlan `json:"plan,omitempty"`
+}

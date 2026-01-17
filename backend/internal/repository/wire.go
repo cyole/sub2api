@@ -63,6 +63,9 @@ var ProviderSet = wire.NewSet(
 	NewUserSubscriptionRepository,
 	NewUserAttributeDefinitionRepository,
 	NewUserAttributeValueRepository,
+	NewSubscriptionPlanRepository,
+	NewOrderRepository,
+	NewPaymentTransactionRepository,
 
 	// Cache implementations
 	NewGatewayCache,
